@@ -96,7 +96,7 @@ async function enviarMenu(sock, id, menukey){
 
 const menuData = {
   main: {
-    mensaje: "*¡Hola, bella/o! 👋 Bienvenid@ a *SHARITO SALON* 💇‍♀️💅💆‍♂️*\n¿Qué te gustaría hacer hoy?",
+    mensaje: "*¡Hola, amiga/o 👋 Bienvenid@ a *SHARITO SALON* 💇‍♀️💅💆‍♂️*\n¿Qué te gustaría hacer hoy?",
     options: {
       A: {
         text: "📍 Ver Ubicación",
@@ -117,8 +117,7 @@ const menuData = {
           tipo: "document",
           msg: {
             document: {
-              //url: "https://tuservidor.com/servicios_sharito_salon.pdf" // PDF con fotos y precios
-              url: "./Media/Sharito salon.pdf" // PDF con fotos y precios
+            url: "./Media/Sharito salon.pdf" // PDF con fotos y precios
             },
             fileName: "Servicios_SHARITO_SALON.pdf"
           }
@@ -129,7 +128,7 @@ const menuData = {
         submenu: "reservas"
       },
       D: {
-        text: "💳 Métodos de Pago",
+        text: "💳 Métodos Pago",
         respuesta: {
           tipo: "text",
           msg: {
@@ -158,7 +157,7 @@ const menuData = {
           tipo: "image",
           msg: {
             image: {
-              url: "https://tuservidor.com/corte_y_peinado.jpg"
+              url: "./Media/mi-imagen.png"
             },
             caption: "💇‍♀️ Luce un nuevo look con nuestros estilistas expertos. Precio desde: S/50"
           }
@@ -170,7 +169,8 @@ const menuData = {
           tipo: "video",
           msg: {
             video: {
-              url: "https://tuservidor.com/video_manicure.mp4"
+              //url: "https://tuservidor.com/video_manicure.mp4"
+              url: "./Media/mi-video.mp4"
             },
             caption: "💅 Dale color y vida a tus manos y pies."
           }
@@ -182,7 +182,7 @@ const menuData = {
           tipo: "image",
           msg: {
             image: {
-              url: "https://tuservidor.com/tratamiento_facial.jpg"
+              url: "https://back.blumbit.net/api/public/Copia%20de%20Laravel%20y%20Angular%20(11).png"
             },
             caption: "💆‍♀️ Relájate y cuida tu piel. Desde: S/80"
           }
@@ -196,110 +196,7 @@ const menuData = {
   }
 };
 
-// const menuData = {
-//     main: {
-//       mensaje: "*¡Hola! 👋 Bienvenid@ a *Restaurante Delicioso* 🍽️*\n¿Qué deseas hacer hoy?",
-//       options: {
-//         A: {
-//           text: "📍 Ver Ubicación",
-//           respuesta: {
-//             tipo: "location",
-//             msg: {
-//               location: {
-//                 degreesLatitude: -34.603722,
-//                 degreesLongitude: -58.381592,
-//                 address: 'Av. Sabores 123, Zona Gourmet, Ciudad del Sabor 🍝'
-//               }
-//             }
-//           }
-//         },
-//         B: {
-//           text: "📖 Ver Menú",
-//           respuesta: {
-//             tipo: "document",
-//             msg: {
-//               document: {
-//                 url: "https://ceccsica.info/wp-content/uploads/2024/03/Volumen_25.pdf"
-//               },
-//               fileName: "Menú_Restaurante_Delicioso.pdf"
-//             }
-//           }
-//         },
-//         C: {
-//           text: "🛵 Hacer Pedido",
-//           submenu: "pedido"
-//         },
-//         D: {
-//           text: "💳 Métodos Pago",
-//           respuesta: {
-//             tipo: "text",
-//             msg: {
-//               text: "Aceptamos:\n💵 Efectivo\n💳 Tarjetas de débito/crédito\n📲 Transferencias\n🧾 También podés pagar online: https://pago.restaurantedelicioso.com"
-//             }
-//           }
-//         },
-//         E: {
-//           text: "🕒 Ver Horarios",
-//           respuesta: {
-//             tipo: "text",
-//             msg: {
-//               text: "📅 Lunes a Domingo\n🕘 11:00 am - 11:00 pm"
-//             }
-//           }
-//         }
-//       }
-//     },
-  
-//     pedido: {
-//       mensaje: "*¡Listo para pedir! 🍔*\nSelecciona una categoría:",
-//       options: {
-//         1: {
-//           text: "🥗 Entradas",
-//           respuesta: {
-//             tipo: "image",
-//             msg: {
-//               image: {
-//                 url: "https://back.blumbit.net/api/public/Copia%20de%20Laravel%20y%20Angular%20(11).png"
-//               },
-//               caption: "🥗 Nuestras entradas frescas para comenzar"
-//             }
-//           }
-//         },
-//         2: {
-//           text: "🍕 Pizzas",
-//           respuesta: {
-//             tipo: "image",
-//             msg: {
-//               image: {
-//                 url: "https://back.blumbit.net/api/public/Copia%20de%20Laravel%20y%20Angular%20(11).png"
-//               },
-//               caption: "🍕 Mira nuestras pizzas artesanales al horno de leña"
-//             }
-//           }
-//         },
-//         3: {
-//           text: "🍰 Postres",
-//           respuesta: {
-//             tipo: "image",
-//             msg: {
-//               image: {
-//                 url: "https://back.blumbit.net/api/public/Copia%20de%20Laravel%20y%20Angular%20(11).png"
-//               },
-//               caption: "🍰 Dulces para terminar con broche de oro"
-//             }
-//           }
-//         },
-//         4: {
-//           text: "⬅️ Volver al Menú Principal",
-//           submenu: "main"
-//         }
-//       }
-//     }
-//   };
-  
-
-
-  async function conectarConOpenAI(mensaje, id){
+async function conectarConOpenAI(mensaje, id){
 
     const {data} = await axios.post("https://api.openai.com/v1/chat/completions", {
         "model": "gpt-4.1",
